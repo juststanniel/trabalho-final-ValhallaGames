@@ -235,6 +235,253 @@ hr {
     color: #8a8f9c;
 }
 
+/* ===== PÁGINA PRODUTOS ===== */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px 10px;
+}
+
+main h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    padding-left: 10px;
+    border-left: 4px solid #f5b301;
+}
+
+/* Filtros */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filtros button {
+    padding: 9px 18px;
+    border-radius: 20px;
+    border: 1px solid #2a2f3a;
+    background: #161a22;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filtros button:hover {
+    border-color: #f5b301;
+    color: #f5b301;
+}
+
+.filtros button.ativo {
+    background: #f5b301;
+    color: #000;
+    border-color: #f5b301;
+}
+
+.aviso {
+    background: #1c202b;
+    border: 1px solid #2a2f3a;
+    padding: 14px;
+    border-radius: 10px;
+    color: #c9cdd6;
+    margin-bottom: 20px;
+}
+
+/* Tabela catálogo - estilo Nuuvem */
+#tabelaCatalogo {
+    width: 100%;
+    border-collapse: collapse;
+    background: #161a22;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+#tabelaCatalogo caption {
+    text-align: left;
+    font-weight: 700;
+    font-size: 18px;
+    padding: 14px 0;
+    color: #fff;
+}
+
+#tabelaCatalogo thead th {
+    background: #1e232e;
+    text-align: left;
+    padding: 14px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #8a8f9c;
+}
+
+#tabelaCatalogo tbody td {
+    padding: 14px;
+    border-top: 1px solid #2a2f3a;
+    vertical-align: middle;
+    font-size: 15px;
+}
+
+#tabelaCatalogo tbody tr:hover {
+    background: #1a1e29;
+}
+
+/* Capa dentro da tabela - quando o JS criar */
+#tabelaCatalogo img {
+    width: 70px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+/* Botão comprar dentro da tabela */
+#tabelaCatalogo button {
+    background: #f5b301;
+    color: #000;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#tabelaCatalogo button:hover {
+    background: #ffc82e;
+}
+
+/* Blocos Carrinho / Pedido / Resultado */
+.bloco {
+    background: #161a22;
+    border: 1px solid #2a2f3a;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.bloco h2 {
+    margin-bottom: 14px;
+    font-size: 22px;
+}
+
+#listaCarrinho {
+    list-style: none;
+    margin: 14px 0;
+}
+
+#listaCarrinho li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid #2a2f3a;
+}
+
+#listaCarrinho li button {
+    background: #ff4444;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.total {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+.total strong {
+    color: #f5b301;
+    font-size: 22px;
+}
+
+/* Formulário */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 500px;
+}
+
+.formulario label {
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.formulario input[type="text"],
+.formulario input[type="email"],
+.formulario input[type="number"] {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #2a2f3a;
+    background: #0f1115;
+    color: #fff;
+    outline: none;
+}
+
+.formulario input:focus {
+    border-color: #f5b301;
+}
+
+.formulario fieldset {
+    border: 1px solid #2a2f3a;
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 10px;
+}
+
+.formulario fieldset legend {
+    padding: 0 6px;
+    font-weight: 700;
+}
+
+.formulario fieldset label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 16px;
+    font-weight: 500;
+}
+
+.botao {
+    margin-top: 16px;
+    background: #f5b301;
+    color: #000;
+    border: none;
+    padding: 13px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.botao:hover {
+    background: #ffc82e;
+}
+
+#resultado {
+    text-align: center;
+    color: #c9cdd6;
+}
+
+#resultado strong {
+    color: #f5b301;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+/* Responsivo tabela */
+@media (max-width: 760px) {
+    #tabelaCatalogo thead {
+        display: none;
+    }
+    #tabelaCatalogo, #tabelaCatalogo tbody
+
 /* ===== RESPONSIVO ===== */
 @media (max-width: 900px) {
     .cards {
