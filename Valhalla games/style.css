@@ -1,0 +1,260 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: #0f1115; 
+    color: #ffffff;
+    line-height: 1.5;
+}
+
+a {
+    color: #fff;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #f5b301;
+}
+
+/* ===== HEADER ===== */
+#topo {
+    background-color: #161a22;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #2a2f3a;
+}
+
+#topo nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+#topo h2 a {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #f5b301; 
+}
+
+#topo h2 a:hover {
+    color: #fff;
+}
+
+/* Busca */
+#topo form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    max-width: 420px;
+}
+
+#topo form label {
+    display: none; 
+}
+
+#topo form input[type="search"] {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #2a2f3a;
+    background: #0f1115;
+    color: #fff;
+    outline: none;
+}
+
+#topo form input[type="search"]:focus {
+    border-color: #f5b301;
+}
+
+#topo form input[type="submit"] {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #f5b301;
+    color: #000;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#topo form input[type="submit"]:hover {
+    background: #ffc82e;
+}
+
+/* Menu */
+#topo ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+}
+
+#topo ul li a {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 2px;
+    border-bottom: 2px solid transparent;
+}
+
+#topo ul li a:hover {
+    border-bottom: 2px solid #f5b301;
+    color: #fff;
+}
+
+#topo hr {
+    border: none;
+}
+
+/* ===== HERO ===== */
+.hero {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 50px 30px;
+    border-radius: 16px;
+    background: linear-gradient(90deg, #1a1e2e 0%, #3a2a00 100%);
+    border: 1px solid #2a2f3a;
+}
+
+.hero h4 {
+    color: #f5b301;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.hero h2 {
+    font-size: 36px;
+    max-width: 700px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #c9cdd6;
+    max-width: 600px;
+}
+
+/* ===== DESTAQUES ===== */
+#destaques {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+#destaques h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    padding-left: 8px;
+    border-left: 4px solid #f5b301;
+}
+
+.cards {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.cards li {
+    background: #161a22;
+    border: 1px solid #2a2f3a;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: pointer;
+}
+
+.cards li:hover {
+    transform: translateY(-5px);
+    border-color: #f5b301;
+}
+
+.cards li img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.cards li p {
+    padding: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 70px;
+}
+
+.ver-todos {
+    text-align: center;
+    margin: 30px 0 10px;
+}
+
+.ver-todos a {
+    display: inline-block;
+    background: #f5b301;
+    color: #000;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+.ver-todos a:hover {
+    background: #ffc82e;
+    color: #000;
+}
+
+/* ===== RODAPÉ ===== */
+hr {
+    border: 1px solid #2a2f3a;
+    margin-top: 40px;
+}
+
+#rodape {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 20px;
+    text-align: center;
+    color: #8a8f9c;
+    font-size: 13px;
+}
+
+#rodape a {
+    color: #8a8f9c;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    #topo nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    #topo form {
+        max-width: 100%;
+        width: 100%;
+    }
+    .hero h2 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 500px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
