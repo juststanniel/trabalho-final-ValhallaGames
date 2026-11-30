@@ -243,25 +243,28 @@ document.querySelectorAll('.card-produto:not([style*="display: none"])').length 
 // FINALIZAR PEDIDO
 document.getElementById('formPedido').onsubmit = e => {
 
-e.preventDefault();
+  e.preventDefault();
 
-if (!carrinho.length) {
-alert('Carrinho vazio!');
-return;
-}
+  if (!carrinho.length) {
+    alert('Carrinho vazio!');
+    return;
+  }
 
-const nome = document.getElementById('nome').value;
-const total = document.getElementById('drawerTotal').textContent;
+  const nome = document.getElementById('nome').value;
+  const total = document.getElementById('drawerTotal').textContent;
+  const quantidade = carrinho.length;
 
-document.getElementById('resultado').innerHTML = "<strong>Obrigado, ${nome}!</strong> <p>Seu pedido de ${carrinho.length} item(s) - ${total} - foi recebido!</p>";
+  document.getElementById('resultado').innerHTML = `
+    <strong>Obrigado, ${nome}!</strong>
+    <p>Seu pedido de ${quantidade} item(s) - ${total} - foi recebido!</p>
+  `;
 
-carrinho = [];
+  carrinho = [];
+  atualizar();
 
-atualizar();
-
-document.getElementById('resultado').scrollIntoView({
-behavior: 'smooth'
-});
+  document.getElementById('resultado').scrollIntoView({
+    behavior: 'smooth'
+  });
 
 };
 
