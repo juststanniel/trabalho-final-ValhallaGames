@@ -372,8 +372,3 @@ function excluirProduto(index) {
     }
 
 }
-
-
-salvarProdutos();
-
-atualizarTela();
