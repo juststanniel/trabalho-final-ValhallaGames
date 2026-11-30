@@ -1,209 +1,279 @@
 let carrinho = [];
 
-function fmt(v){
-  return 'R$ ' + v.toFixed(2).replace('.',',');
+function fmt(v) {
+return 'R$ ' + Number(v).toFixed(2).replace('.', ',');
 }
 
-function buscarEstoque(){
-  return JSON.parse(localStorage.getItem('valhallaProdutos')) || [];
+// BUSCAR PRODUTOS DO ADMINISTRADOR
+function buscarEstoque() {
+return JSON.parse(localStorage.getItem('valhallaProdutos')) || [];
 }
 
-function atualizarDisponibilidade(){
+// MOSTRAR PRODUTOS NO CATÁLOGO
+function carregarProdutos() {
 
-  const produtos = buscarEstoque();
+const grade = document.getElementById('gradeProdutos');
+const produtos = buscarEstoque();
 
-  document.querySelectorAll('.card-body button').forEach(btn=>{
+grade.innerHTML = '';
 
-    const produto = produtos.find(p => p.nome === btn.dataset.nome);
+produtos.forEach((produto, index) => {
 
-    if(!produto){
-      btn.disabled = true;
-      btn.textContent = 'Indisponível';
-      return;
-    }
+const plataformas = produto.plataformas.join(' ');
+const nomePlataformas = produto.plataformas.join(' / ');
 
-    const estoque = Number(produto.estoque);
+const card = document.createElement('article');
 
-    if(estoque <= 0){
-      btn.disabled = true;
-      btn.textContent = 'Esgotado';
-    }else{
-      btn.disabled = false;
-      btn.textContent = '+ Adicionar';
-    }
+card.className = 'card-produto';
+card.dataset.cat = produto.categoria;
+card.dataset.plat = plataformas;
 
-  });
-}
+card.innerHTML = `
+  <img src="${produto.imagem}" alt="${produto.nome}">
 
-function atualizar(){
+  <div class="card-body">
 
-  const lista = document.getElementById('drawerLista');
-  const total = carrinho.reduce((s,p)=>s+p.preco,0);
+    <span class="tag">${produto.categoria.toUpperCase()}</span>
 
-  document.getElementById('drawerTotal').textContent = fmt(total);
-  document.getElementById('contadorTopo').textContent = carrinho.length;
-  document.getElementById('drawerVazio').style.display = carrinho.length ? 'none' : 'block';
+    <h3>${produto.nome}</h3>
 
-  lista.innerHTML = '';
+    <small>${nomePlataformas}</small>
 
-  carrinho.forEach((p,i)=>{
+    <div class="precos">
+      <span class="novo">${fmt(produto.preco)}</span>
+    </div>
 
-    const li = document.createElement('li');
+    <button
+      data-id="${index}"
+      data-nome="${produto.nome}"
+      data-preco="${produto.preco}"
+      data-img="${produto.imagem}">
+      + Adicionar
+    </button>
 
-    li.innerHTML = `
-      <img src="${p.img}">
-      <div class="info">
-        <b>${p.nome}</b><br>
-        <span style="color:#f5b301;font-weight:800">${fmt(p.preco)}</span>
-      </div>
-      <button data-i="${i}">✕</button>
-    `;
+  </div>
+`;
 
-    li.querySelector('button').onclick = ()=>{
-      carrinho.splice(i,1);
-      atualizar();
-    };
-
-    lista.appendChild(li);
-
-  });
-
-}
-
-function abrir(){
-  document.getElementById('drawerCarrinho').classList.add('aberto');
-  document.getElementById('overlay').classList.add('mostrar');
-}
-
-function fechar(){
-  document.getElementById('drawerCarrinho').classList.remove('aberto');
-  document.getElementById('overlay').classList.remove('mostrar');
-}
-
-document.querySelectorAll('.card-body button').forEach(btn=>{
-
-  btn.onclick = ()=>{
-
-    const produtos = buscarEstoque();
-
-    const produto = produtos.find(p => p.nome === btn.dataset.nome);
-
-    if(!produto){
-      alert('Produto não encontrado no estoque!');
-      atualizarDisponibilidade();
-      return;
-    }
-
-    const estoque = Number(produto.estoque);
-
-    const quantidadeNoCarrinho = carrinho.filter(
-      p => p.nome === btn.dataset.nome
-    ).length;
-
-    if(estoque <= 0 || quantidadeNoCarrinho >= estoque){
-      alert('Estoque insuficiente!');
-      atualizarDisponibilidade();
-      return;
-    }
-
-    carrinho.push({
-      nome: btn.dataset.nome,
-      preco: parseFloat(btn.dataset.preco),
-      img: btn.dataset.img
-    });
-
-    atualizar();
-    abrir();
-
-  };
+grade.appendChild(card);
 
 });
 
-document.getElementById('abrirCarrinho').onclick = e=>{
-  e.preventDefault();
-  abrir();
+atualizarDisponibilidade();
+aplicarFiltro();
+}
+
+// VERIFICAR ESTOQUE
+function atualizarDisponibilidade() {
+
+const produtos = buscarEstoque();
+
+document.querySelectorAll('.card-body button').forEach(btn => {
+
+const produto = produtos.find(p => p.nome === btn.dataset.nome);
+
+if (!produto || Number(produto.estoque) <= 0) {
+
+  btn.disabled = true;
+  btn.textContent = 'Esgotado';
+
+} else {
+
+  btn.disabled = false;
+  btn.textContent = '+ Adicionar';
+
+}
+
+});
+
+}
+
+// ATUALIZAR CARRINHO
+function atualizar() {
+
+const lista = document.getElementById('drawerLista');
+
+const total = carrinho.reduce((s, p) => s + p.preco, 0);
+
+document.getElementById('drawerTotal').textContent = fmt(total);
+
+document.getElementById('contadorTopo').textContent = carrinho.length;
+
+document.getElementById('drawerVazio').style.display =
+carrinho.length ? 'none' : 'block';
+
+lista.innerHTML = '';
+
+carrinho.forEach((p, i) => {
+
+const li = document.createElement('li');
+
+li.innerHTML = `
+  <img src="${p.img}">
+  <div class="info">
+    <b>${p.nome}</b><br>
+    <span style="color:#f5b301;font-weight:800">${fmt(p.preco)}</span>
+  </div>
+  <button>✕</button>
+`;
+
+li.querySelector('button').onclick = () => {
+  carrinho.splice(i, 1);
+  atualizar();
+};
+
+lista.appendChild(li);
+
+});
+
+}
+
+// ABRIR E FECHAR CARRINHO
+function abrir() {
+document.getElementById('drawerCarrinho').classList.add('aberto');
+document.getElementById('overlay').classList.add('mostrar');
+}
+
+function fechar() {
+document.getElementById('drawerCarrinho').classList.remove('aberto');
+document.getElementById('overlay').classList.remove('mostrar');
+}
+
+// ADICIONAR AO CARRINHO
+document.getElementById('gradeProdutos').addEventListener('click', e => {
+
+const btn = e.target.closest('button[data-nome]');
+
+if (!btn) return;
+
+const produtos = buscarEstoque();
+
+const produto = produtos.find(p => p.nome === btn.dataset.nome);
+
+if (!produto || Number(produto.estoque) <= 0) {
+alert('Produto esgotado!');
+atualizarDisponibilidade();
+return;
+}
+
+const quantidade = carrinho.filter(
+p => p.nome === produto.nome
+).length;
+
+if (quantidade >= Number(produto.estoque)) {
+alert('Você atingiu o limite do estoque disponível!');
+return;
+}
+
+carrinho.push({
+nome: produto.nome,
+preco: Number(produto.preco),
+img: produto.imagem
+});
+
+atualizar();
+abrir();
+
+});
+
+document.getElementById('abrirCarrinho').onclick = e => {
+e.preventDefault();
+abrir();
 };
 
 document.getElementById('fecharCarrinho').onclick = fechar;
 document.getElementById('overlay').onclick = fechar;
 document.getElementById('irParaPedido').onclick = fechar;
 
-let filtroAtual = new URLSearchParams(location.search).get('filtro') || 'todos';
+// FILTROS
+let filtroAtual =
+new URLSearchParams(location.search).get('filtro') || 'todos';
 
-function aplicarFiltro(){
+function aplicarFiltro() {
 
-  document.querySelectorAll('.filtros button').forEach(b=>
-    b.classList.toggle('ativo', b.dataset.filtro===filtroAtual)
-  );
+document.querySelectorAll('.filtros button').forEach(b => {
+b.classList.toggle('ativo', b.dataset.filtro === filtroAtual);
+});
 
-  let visiveis = 0;
+let visiveis = 0;
 
-  document.querySelectorAll('.card-produto').forEach(card=>{
+document.querySelectorAll('.card-produto').forEach(card => {
 
-    const ok = filtroAtual==='todos' ||
-      card.dataset.cat===filtroAtual ||
-      card.dataset.plat.includes(filtroAtual);
+const ok = filtroAtual === 'todos' ||
+  card.dataset.cat === filtroAtual ||
+  card.dataset.plat.includes(filtroAtual);
 
-    card.style.display = ok ? '' : 'none';
+card.style.display = ok ? '' : 'none';
 
-    if(ok) visiveis++;
+if (ok) visiveis++;
 
-  });
+});
 
-  document.getElementById('semResultado').hidden = visiveis>0;
+document.getElementById('semResultado').hidden = visiveis > 0;
 
 }
 
-document.querySelectorAll('.filtros button').forEach(b=>
-  b.onclick = ()=>{
-    filtroAtual=b.dataset.filtro;
-    aplicarFiltro();
-  }
-);
+document.querySelectorAll('.filtros button').forEach(b => {
 
+b.onclick = () => {
+filtroAtual = b.dataset.filtro;
 aplicarFiltro();
+};
 
-document.getElementById('formBusca').onsubmit = e=>{
+});
 
-  e.preventDefault();
+// BUSCA
+document.getElementById('formBusca').onsubmit = e => {
 
-  const termo = document.getElementById('busca').value.toLowerCase();
+e.preventDefault();
 
-  document.querySelectorAll('.card-produto').forEach(card=>{
+const termo = document.getElementById('busca').value.toLowerCase();
 
-    card.style.display = card.textContent.toLowerCase().includes(termo) ? '' : 'none';
+document.querySelectorAll('.card-produto').forEach(card => {
 
-  });
+card.style.display =
+  card.textContent.toLowerCase().includes(termo) ? '' : 'none';
+
+});
+
+document.getElementById('semResultado').hidden =
+document.querySelectorAll('.card-produto:not([style*="display: none"])').length > 0;
 
 };
 
-document.getElementById('formPedido').onsubmit = e=>{
+// FINALIZAR PEDIDO
+document.getElementById('formPedido').onsubmit = e => {
 
-  e.preventDefault();
+e.preventDefault();
 
-  if(!carrinho.length){
-    alert('Carrinho vazio!');
-    return;
-  }
+if (!carrinho.length) {
+alert('Carrinho vazio!');
+return;
+}
 
-  const nome = document.getElementById('nome').value;
-  const total = document.getElementById('drawerTotal').textContent;
+const nome = document.getElementById('nome').value;
+const total = document.getElementById('drawerTotal').textContent;
 
-  document.getElementById('resultado').innerHTML = `
-    <strong>Obrigado, ${nome}!</strong>
-    <p>Seu pedido de ${carrinho.length} item(s) - ${total} - foi recebido!</p>
-  `;
+document.getElementById('resultado').innerHTML = "<strong>Obrigado, ${nome}!</strong> <p>Seu pedido de ${carrinho.length} item(s) - ${total} - foi recebido!</p>";
 
-  carrinho=[];
-  atualizar();
-
-  document.getElementById('resultado').scrollIntoView({
-    behavior:'smooth'
-  });
-
-};
-
-window.addEventListener('storage', atualizarDisponibilidade);
+carrinho = [];
 
 atualizar();
-atualizarDisponibilidade();
+
+document.getElementById('resultado').scrollIntoView({
+behavior: 'smooth'
+});
+
+};
+
+// ATUALIZAR ESTOQUE SE OUTRA ABA ALTERAR
+window.addEventListener('storage', e => {
+
+if (e.key === 'valhallaProdutos') {
+carregarProdutos();
+}
+
+});
+
+// INICIAR
+carregarProdutos();
+atualizar();
