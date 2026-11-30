@@ -12,54 +12,79 @@ return JSON.parse(localStorage.getItem('valhallaProdutos')) || [];
 // MOSTRAR PRODUTOS NO CATÁLOGO
 function carregarProdutos() {
 
-const grade = document.getElementById('gradeProdutos');
-const produtos = buscarEstoque();
+  const grade = document.getElementById('gradeProdutos');
+  const produtos = buscarEstoque();
 
-grade.innerHTML = '';
+  // Imagens dos seis produtos originais
+  const imagensPadrao = {
+    "Grand Theft Auto VI": "gta6.jpg",
+    "Red Dead Redemption 2": "rdr2.jpg",
+    "Batman Arkham Trilogy": "batman.jpg",
+    "Gift Card Xbox R$ 100": "gifts.jpg",
+    "Gift Card PlayStation R$ 100": "gifts.jpg",
+    "Gift Card Nintendo R$ 100": "gifts.jpg"
+  };
 
-produtos.forEach((produto, index) => {
+  // Recuperar imagens que não foram salvas
+  produtos.forEach(produto => {
 
-const plataformas = produto.plataformas.join(' ');
-const nomePlataformas = produto.plataformas.join(' / ');
+    if (!produto.imagem && imagensPadrao[produto.nome]) {
+      produto.imagem = imagensPadrao[produto.nome];
+    }
 
-const card = document.createElement('article');
+  });
 
-card.className = 'card-produto';
-card.dataset.cat = produto.categoria;
-card.dataset.plat = plataformas;
+  // Salvar os caminhos recuperados
+  localStorage.setItem('valhallaProdutos', JSON.stringify(produtos));
 
-card.innerHTML = `
-  <img src="${produto.imagem}" alt="${produto.nome}">
+  grade.innerHTML = '';
 
-  <div class="card-body">
+  produtos.forEach((produto, index) => {
 
-    <span class="tag">${produto.categoria.toUpperCase()}</span>
+    const imagem = produto.imagem || 'gifts.jpg';
+    const plataformas = produto.plataformas.join(' ');
+    const nomePlataformas = produto.plataformas.join(' / ');
 
-    <h3>${produto.nome}</h3>
+    const card = document.createElement('article');
 
-    <small>${nomePlataformas}</small>
+    card.className = 'card-produto';
+    card.dataset.cat = produto.categoria;
+    card.dataset.plat = plataformas;
 
-    <div class="precos">
-      <span class="novo">${fmt(produto.preco)}</span>
-    </div>
+    card.innerHTML = `
+      <img src="${imagem}" alt="${produto.nome}">
 
-    <button
-      data-id="${index}"
-      data-nome="${produto.nome}"
-      data-preco="${produto.preco}"
-      data-img="${produto.imagem}">
-      + Adicionar
-    </button>
+      <div class="card-body">
 
-  </div>
-`;
+        <span class="tag">
+          ${produto.selo || produto.categoria.toUpperCase()}
+        </span>
 
-grade.appendChild(card);
+        <h3>${produto.nome}</h3>
 
-});
+        <small>${nomePlataformas}</small>
 
-atualizarDisponibilidade();
-aplicarFiltro();
+        <div class="precos">
+          <span class="novo">${fmt(produto.preco)}</span>
+        </div>
+
+        <button
+          data-id="${index}"
+          data-nome="${produto.nome}"
+          data-preco="${produto.preco}"
+          data-img="${imagem}">
+          + Adicionar
+        </button>
+
+      </div>
+    `;
+
+    grade.appendChild(card);
+
+  });
+
+  atualizarDisponibilidade();
+  aplicarFiltro();
 }
 
 // VERIFICAR ESTOQUE
