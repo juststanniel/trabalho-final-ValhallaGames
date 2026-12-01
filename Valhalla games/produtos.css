@@ -303,3 +303,31 @@ main h1{
 }
 @media(max-width:900px){.grade{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.grade{grid-template-columns:1fr}.card-produto img{height:200px}}
+
+html{ scroll-behavior:smooth; }
+
+
+#avisoFlutuante{
+    position:fixed; left:24px; bottom:24px; z-index:400; max-width:calc(100vw - 48px);
+    background:#151923; color:#fff; padding:14px 20px; border-radius:10px;
+    border:1px solid #262c3a; border-left:4px solid #f5b301;
+    box-shadow:0 10px 30px rgba(0,0,0,.5); font-weight:700; font-size:14px;
+    opacity:0; transform:translateY(20px); pointer-events:none; transition:.3s;
+}
+#avisoFlutuante.mostrar{ opacity:1; transform:translateY(0); }
+
+
+.situacao{ width:fit-content; font-size:12px; font-weight:800; padding:3px 10px; border-radius:99px; color:#4ade80; background:rgba(74,222,128,.12); }
+.situacao.baixo{ color:#ffcf3f; background:rgba(245,179,1,.12); }
+.situacao.zerado{ color:#ff6b6b; background:rgba(255,107,107,.15); }
+.card-produto.esgotado img{ filter:grayscale(1); opacity:.45; }
+.card-body button:disabled{ background:#262c3a; color:#a7adb9; cursor:not-allowed; }
+
+#drawerLista li .info small{ color:#a7adb9; }
+#drawerLista li .controle-qtd{ display:flex; align-items:center; gap:10px; margin-top:6px; }
+#drawerLista li .controle-qtd button{ width:30px; height:30px; padding:0; background:#262c3a; font-size:16px; }
+#drawerLista li .controle-qtd button:disabled{ opacity:.35; cursor:not-allowed; }
+.drawer-rodape p{ margin-bottom:4px; }
+#esvaziarCarrinho{ display:block; margin:14px auto 0; background:none; border:none; color:#a7adb9; text-decoration:underline; cursor:pointer; }
+#esvaziarCarrinho[hidden]{ display:none; }
+#esvaziarCarrinho:hover{ color:#ff6b6b; }
