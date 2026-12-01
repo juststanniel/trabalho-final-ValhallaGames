@@ -32,7 +32,6 @@ a{
      text-decoration:none;
  }
 
-/* HEADER */
 #topo{ 
      background: rgba(15,18,26,.85);
      backdrop-filter: blur(12px); 
@@ -171,7 +170,6 @@ a{
 }
 .btn-fantasma:hover{ background:#fff; color:#000; }
 
-/* DESTAQUES */
 #destaques{ 
      max-width:1200px;
      margin:0 auto; 
@@ -261,7 +259,6 @@ a{
 @media(max-width:900px){ .cards{ grid-template-columns:repeat(2,1fr);} .hero h2{ font-size:30px; } }
 @media(max-width:500px){ .cards{ grid-template-columns:1fr; } }
 
-/* ============ ADMIN ============ */
 #tela-login{
   max-width:440px; 
   margin:50px auto; 
@@ -307,7 +304,6 @@ a{
     margin-bottom:16px; 
 }
 
-/* Formulários */
 .formulario label{ 
     display:block; 
     font-weight:700; 
@@ -468,3 +464,33 @@ a{
   .bloco{ padding:18px 14px; }
   .botao{ width:100%; }
 }
+
+html{ scroll-behavior:smooth; }
+
+#avisoFlutuante{
+    position:fixed; left:24px; bottom:24px; z-index:400; max-width:calc(100vw - 48px);
+    background:#151923; color:#fff; padding:14px 20px; border-radius:10px;
+    border:1px solid #262c3a; border-left:4px solid #f5b301;
+    box-shadow:0 10px 30px rgba(0,0,0,.5); font-weight:700; font-size:14px;
+    opacity:0; transform:translateY(20px); pointer-events:none; transition:.3s;
+}
+#avisoFlutuante.mostrar{ opacity:1; transform:translateY(0); }
+
+.contador-estoque{ font-weight:800; margin-bottom:14px; }
+.estoque-ok{ color:#4ade80; font-weight:700; }
+.estoque-baixo{ color:#ffcf3f; font-weight:700; }
+.estoque-zerado{ color:#ff6b6b; font-weight:700; }
+
+#vitrine{ max-width:1200px; margin:20px auto 0; padding:20px; }
+#vitrine[hidden]{ display:none; }
+#vitrine h3{ font-size:25px; margin-bottom:18px; padding-left:12px; border-left:4px solid var(--dourado); }
+.carrossel-area{ display:flex; align-items:center; justify-content:center; gap:16px; }
+.carrossel-foto{ flex:1; max-width:640px; background:var(--card); border:1px solid var(--linha); border-radius:16px; overflow:hidden; }
+.carrossel-foto img{ display:block; width:100%; height:360px; object-fit:contain; background:#0e1118; transition:opacity .3s; }
+.carrossel-foto span{ display:block; padding:14px; text-align:center; font-weight:800; }
+.carrossel-btn{ flex-shrink:0; width:46px; height:46px; border:none; border-radius:50%; background:var(--dourado); color:#000; font-size:20px; cursor:pointer; transition:.2s; }
+.carrossel-btn:hover{ background:var(--dourado2); transform:scale(1.1); }
+.carrossel-pontos{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:16px; }
+.carrossel-pontos button{ width:12px; height:12px; border:none; border-radius:50%; background:#475069; cursor:pointer; }
+.carrossel-pontos button.ativo{ background:var(--dourado); transform:scale(1.25); }
+@media(max-width:600px){ .carrossel-foto img{ height:260px; }
