@@ -48,6 +48,8 @@
                 <h2>Reabastecer estoque</h2>
                 <p class="aviso">Altere a quantidade e clique em “Salvar estoque”.</p>
 
+                <p class="contador-estoque">Produtos sem estoque: <span id="semEstoque">0</span></p>
+
                 <div class="tabela">
                     <table>
                         <thead>
@@ -56,6 +58,7 @@
                                 <th>Tipo</th>
                                 <th>Preço</th>
                                 <th>Estoque atual</th>
+                                <th>Situação</th>
                                 <th>Novo estoque</th>
                             </tr>
                         </thead>
@@ -69,7 +72,7 @@
             </section>
 
             <section id="cadastro" class="bloco">
-                <h2>Cadastrar novo jogo ou gift card</h2>
+                <h2 id="titulo-form">Cadastrar novo jogo ou gift card</h2>
 
                 <form id="formProduto" class="formulario">
                     <label for="produto">Nome do produto:</label>
@@ -97,10 +100,17 @@
                     <label for="selo">Selo (opcional):</label>
                     <input type="text" id="selo" name="selo" placeholder="Ex: Ultimate, Novo, Gift Card">
 
-                    <label for="imagem">URL ou nome do arquivo da imagem:</label>
+                    <label for="arquivo-imagem">Imagem do produto (escolha do computador):</label>
+                    <input type="file" id="arquivo-imagem" accept="image/*">
+
+                    <label for="imagem">Ou URL / nome do arquivo da imagem:</label>
                     <input type="text" id="imagem" name="imagem" placeholder="Ex: eldenring.jpg ou https://...">
 
-                    <input type="submit" class="botao" value="Cadastrar produto">
+                    <img id="previa-imagem" alt="Prévia da imagem" style="max-width:160px; margin-top:14px; border-radius:10px;" hidden>
+                    <p id="erro-imagem" style="margin-top:10px; color:#ff6b6b;" hidden>Imagem não encontrada. Confira o nome ou o endereço.</p>
+
+                    <input type="submit" id="btnProduto" class="botao" value="Cadastrar produto">
+                    <button type="button" id="btnCancelar" class="acoes" style="margin-top:10px; padding:12px; width:100%;" hidden>Cancelar edição</button>
                 </form>
                 <p id="msg-cadastro" class="aviso" style="margin-top:12px;" hidden></p>
             </section>
@@ -131,7 +141,7 @@
         <p>&copy; 2026 VALHALLA GAMES - Grupo: Eduardo, Ian, Beatriz e Lorenzo</p>
     </div>
 
-<script src="admin.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
