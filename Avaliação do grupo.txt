@@ -1,0 +1,23 @@
+Avaliação Geral do grupo - Feito por Beatriz Araujo
+
+
+Eduardo - Responsável pelo html geral do projeto, fez o index praticamente sozinho e depois passou a adaptar o código para as mudanças que os 
+outros membros fizeram conforme avançamos. Foi o intérprete geral dos códigos, e fez vários comentários nas sessões do código para garantir que
+ninguém se perdesse durante o desenvolvimento. PARTES DO CÓDIGO QUE TEVE INFLUÊNCIA: index.html (e um pouco de todos os outros com os comentários)
+
+Ian - Segundo responsável pelo html do projeto. Fez o html da parte de adiministração e de produtos. Assim como o Eduardo, se manteve disponível para 
+adaptar o código quando necessário. Nas retas finais, tivemos um problema com um commit do Lorenzo que acabou quebrando o código, e o Ian foi quem 
+doou mais do próprio tempo para resolver. Além disso, ensinou alguns conceitos para o Lorenzo sobre JavaScript, e ele não errou novamente. 
+PARTES DO CÓDIGO QUE TEVE INFLUÊNCIA: admin.html, produtos.html e admin.js.
+
+Beatriz - Responsável pelo CSS do projeto inteiro, além da organiação, coordenação e supervizão do projeto e outros membros. Se preocupou a estar a par 
+de todos os commits realizados, e foi a Beta tester de cada uma das atualizações. Graças a esse trabalho, outros membros do grupo tiveram mais 
+facilidade para adiministrar o tempo e ficaram sabendo dos erros com antecedência. 
+PARTES DO CÓDIGO QUE TEVE INFLUÊNCIA: style.css, produtos.css, admin.css e home.js
+
+Lorenzo - Responsável pelo JavaScript do projeto. Teve muita dificuldade, considerando que o grupo exigiu que ele não utilizasse a IA. Precisou de 
+aulas individuais dos membros do grupo e quebrou o código algumas vezes, mas depois de uma conversa com a supervisora do grupo, se tornou bem mais 
+aberto e disponível para fazer sua parte, consertar erros, receber críticas e aprender de fato. Ainda não temos certeza se o código dele é 100% 
+orgânico, mas a maior parte foi feita na nossa frente. No geral, cumpriu suas metas no projeto e manteve uma comunicação clara com os membros, sempre
+que chamado fazia o solicitado sem enrolação.
+PARTES DO CÓDIGO QUE TEVE INFLUÊNCIA: produtos.js e adimin.js
