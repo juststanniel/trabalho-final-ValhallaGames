@@ -53,7 +53,7 @@ const PRODUTOS_PADRAO = [
         preco: 100,
         estoque: 20,
         selo: 'Gift Card',
-        imagem: 'gifts.jpg',
+        imagem: 'xbox.jpg',
     },
 
     {
@@ -64,7 +64,7 @@ const PRODUTOS_PADRAO = [
         preco: 100,
         estoque: 20,
         selo: 'Gift Card',
-        imagem: 'gifts.jpg',
+        imagem: 'plays.jpg',
     },
 
     {
@@ -75,7 +75,7 @@ const PRODUTOS_PADRAO = [
         preco: 100,
         estoque: 20,
         selo: 'Gift Card',
-        imagem: 'gifts.jpg',
+        imagem: 'nintendo.jpg',
     },
 ];
 
