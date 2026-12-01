@@ -37,37 +37,7 @@
 
   <p id="semResultado" class="aviso" hidden>Nenhum produto encontrado.</p>
 
-  <div id="gradeProdutos" class="grade">
-      <img src="gta6.jpg" alt="GTA 6">
-      <div class="card-body"><span class="tag">JOGOS</span><h3>Grand Theft Auto VI</h3><small>Xbox / PS5</small>
-      <div class="precos"><span class="antigo">R$ 499,90</span><span class="novo">R$ 349,90</span></div>
-      <button data-id="1" data-nome="Grand Theft Auto VI" data-preco="349.90" data-img="gta6.jpg">+ Adicionar</button></div>
-
-      <img src="rdr2.jpg" alt="RDR2">
-      <div class="card-body"><span class="tag">JOGOS</span><h3>Red Dead Redemption 2</h3><small>Xbox / PS / PC</small>
-      <div class="precos"><span class="antigo">R$ 199,90</span><span class="novo">R$ 99,90</span></div>
-      <button data-id="2" data-nome="Red Dead Redemption 2" data-preco="99.90" data-img="rdr2.jpg">+ Adicionar</button></div>
-
-      <img src="batman.jpg" alt="Batman">
-      <div class="card-body"><span class="tag">JOGOS</span><h3>Batman Arkham Trilogy</h3><small>PS / Nintendo</small>
-      <div class="precos"><span class="antigo">R$ 149,90</span><span class="novo">R$ 59,90</span></div>
-      <button data-id="3" data-nome="Batman Arkham Trilogy" data-preco="59.90" data-img="batman.jpg">+ Adicionar</button></div>
-
-      <img src="gifts.jpg" alt="Gift Xbox">
-      <div class="card-body"><span class="tag">GIFT CARD</span><h3>Gift Card Xbox R$ 110</h3><small>Xbox</small>
-      <div class="precos"><span class="antigo">R$ 100,00</span><span class="novo">R$ 100,00</span></div>
-      <button data-id="4" data-nome="Gift Card Xbox R$ 100" data-preco="100" data-img="gifts.jpg">+ Adicionar</button></div>
-
-      <img src="gifts.jpg" alt="Gift PS">
-      <div class="card-body"><span class="tag">GIFT CARD</span><h3>Gift Card PlayStation R$ 110</h3><small>PlayStation</small>
-      <div class="precos"><span class="antigo">R$ 100,00</span><span class="novo">R$ 100,00</span></div>
-      <button data-id="5" data-nome="Gift Card PlayStation R$ 100" data-preco="100" data-img="gifts.jpg">+ Adicionar</button></div>
-
-      <img src="gifts.jpg" alt="Gift Nintendo">
-      <div class="card-body"><span class="tag">GIFT CARD</span><h3>Gift Card Nintendo R$ 110</h3><small>Nintendo</small>
-      <div class="precos"><span class="antigo">R$ 100,00</span><span class="novo">R$ 100,00</span></div>
-      <button data-id="6" data-nome="Gift Card Nintendo R$ 100" data-preco="100" data-img="gifts.jpg">+ Adicionar</button></div>
-  </div>
+  <div id="gradeProdutos" class="grade"></div>
 
   <section id="pedido" class="bloco">
     <h2>Finalizar pedido</h2>
@@ -92,10 +62,10 @@
   <div class="drawer-topo"><h3>Seu Carrinho</h3><button id="fecharCarrinho">✕</button></div>
   <p id="drawerVazio">Seu carrinho está vazio.</p>
   <ul id="drawerLista"></ul>
-  <div class="drawer-rodape"><p>Total: <strong id="drawerTotal">R$ 0,00</strong></p><a href="#pedido" id="irParaPedido" class="botao">Finalizar Pedido →</a></div>
+  <div class="drawer-rodape"><p>Itens: <strong id="drawerItens">0</strong></p><p>Total: <strong id="drawerTotal">R$ 0,00</strong></p><a href="#pedido" id="irParaPedido" class="botao">Finalizar Pedido →</a><button type="button" id="esvaziarCarrinho">Esvaziar carrinho</button></div>
 </aside>
 
 <div id="rodape"><p>&copy; 2026 VALHALLA GAMES - Grupo: Eduardo, Ian, Beatriz e Lorenzo</p></div>
-<script src="produtos.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
