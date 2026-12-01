@@ -66,9 +66,6 @@ const PRODUTOS_PADRAO = [
     },
 ];
 
-// ===== SALVAR E LER OS PRODUTOS =====
-// Cada informação fica em uma chave própria no localStorage, por exemplo: nome_gta6 e preco_gta6.
-// A chave "listaProdutos" guarda os ids separados por vírgula.
 
 const CAMPOS = ['imagem', 'nome', 'categoria', 'plataformas', 'preco', 'estoque', 'selo'];
 
@@ -103,7 +100,6 @@ function gravarProdutos(produtos) {
 
     CAMPOS.forEach(function (campo) {
         produtos.forEach(function (produto) {
-            // a lista de plataformas vira texto separado por vírgula
             localStorage.setItem(campo + '_' + produto.id, String(produto[campo]));
         });
     });
@@ -137,7 +133,7 @@ function avisar(texto) {
     }
 
     caixa.textContent = texto;
-    caixa.offsetWidth; // faz a animação acontecer também na primeira vez
+    caixa.offsetWidth;
     caixa.classList.add('mostrar');
 
     clearTimeout(tempoAviso);
@@ -145,7 +141,6 @@ function avisar(texto) {
 }
 
 if (document.getElementById('vitrine')) {
-    // 1. Efeito de digitação no hero
     const titulo = document.querySelector('.hero h2');
     if (titulo) {
         titulo.innerHTML = 'Jogos e Gift Cards para <span>Xbox, PlayStation</span> e Nintendo';
@@ -990,7 +985,6 @@ if (document.getElementById('formLogin')) {
         return produto ? produto.imagem : '';
     }
 
-    // ===== EDITAR PRODUTO =====
     function editarProduto(id) {
         const produto = produtos.find((p) => p.id === id);
 
