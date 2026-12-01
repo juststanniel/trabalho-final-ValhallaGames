@@ -1,16 +1,3 @@
-// VALHALLA GAMES - JavaScript do site
-//
-// 1. Produtos (lista padrão, salvar e ler)
-// 2. Avisos na tela
-// 3. Página inicial (destaques, busca e galeria)
-// 4. Página de produtos (catálogo, carrinho e pedido)
-// 5. Administração (login, estoque, cadastro e edição)
-
-// ============================================================
-// 1. PRODUTOS - usado em todas as páginas
-// ============================================================
-
-// LISTA PADRÃO DE PRODUTOS (usada só quando não há nada salvo no navegador)
 const PRODUTOS_PADRAO = [
     {
         id: 'gta6',
@@ -114,7 +101,6 @@ function gravarProdutos(produtos) {
     const idsAntigos = lerIds();
     const idsNovos = produtos.map((p) => p.id);
 
-    // a imagem é gravada primeiro: se faltar espaço, nada mais é alterado
     CAMPOS.forEach(function (campo) {
         produtos.forEach(function (produto) {
             // a lista de plataformas vira texto separado por vírgula
@@ -124,7 +110,6 @@ function gravarProdutos(produtos) {
 
     localStorage.setItem('listaProdutos', idsNovos.join(','));
 
-    // apaga as informações dos produtos excluídos
     idsAntigos.forEach(function (id) {
         if (!idsNovos.includes(id)) {
             CAMPOS.forEach((campo) => localStorage.removeItem(campo + '_' + id));
@@ -132,20 +117,13 @@ function gravarProdutos(produtos) {
         }
     });
 
-    // avisa as outras abas que os produtos mudaram
     localStorage.setItem('atualizacao', Date.now());
 }
 
-// No primeiro acesso, salva a lista padrão
 if (localStorage.getItem('listaProdutos') === null) {
     gravarProdutos(PRODUTOS_PADRAO);
 }
 
-// ============================================================
-// 2. AVISOS NA TELA - loja e administração
-// ============================================================
-
-// AVISO QUE APARECE NO CANTO DA TELA
 let tempoAviso;
 
 function avisar(texto) {
@@ -166,10 +144,6 @@ function avisar(texto) {
     tempoAviso = setTimeout(() => caixa.classList.remove('mostrar'), 3000);
 }
 
-// ============================================================
-// 3. PÁGINA INICIAL
-// ============================================================
-
 if (document.getElementById('vitrine')) {
     // 1. Efeito de digitação no hero
     const titulo = document.querySelector('.hero h2');
@@ -177,7 +151,6 @@ if (document.getElementById('vitrine')) {
         titulo.innerHTML = 'Jogos e Gift Cards para <span>Xbox, PlayStation</span> e Nintendo';
     }
 
-    // 2. Adiciona preço e desconto nos cards automaticamente
     const dados = [
         { id: 'gta6', nome: 'Grand Theft Auto VI', antigo: 499.9 },
         { id: 'rdr2', nome: 'Red Dead Redemption 2', antigo: 199.9 },
@@ -204,11 +177,10 @@ if (document.getElementById('vitrine')) {
                 : '';
             div.innerHTML = `<div class="preco">${antigo}<span class="preco-novo">${dinheiro(produto.preco)}</span></div>`;
         }
-        // move o <p> pra dentro da info
         const p = card.querySelector('p');
         div.prepend(p);
         card.appendChild(div);
-        // jogos em destaque mostram a imagem e o nome editados no admin (o card de gift cards é geral)
+        
         if (produto && dados[i].id !== 'gift-xbox') {
             const img = card.querySelector('img');
             img.src = produto.imagem;
@@ -229,20 +201,16 @@ if (document.getElementById('vitrine')) {
             });
         });
     }
-
-    // CARROSSEL: passa pelas imagens dos produtos cadastrados
     const secao = document.getElementById('vitrine');
     const imagem = document.getElementById('carrosselImg');
     const legenda = document.getElementById('carrosselLegenda');
     const pontos = document.getElementById('carrosselPontos');
     const produtos = lerProdutos();
 
-    // uma foto por imagem diferente (os gift cards usam a mesma)
     const unicos = produtos.filter(
         (p, i) => produtos.findIndex((x) => x.imagem === p.imagem) === i,
     );
 
-    // só entram as imagens que realmente abrem
     const testes = unicos.map(
         (produto) =>
             new Promise((resolve) => {
@@ -275,7 +243,6 @@ if (document.getElementById('vitrine')) {
             );
         }
 
-        // troca sozinho a cada 4 segundos
         function iniciar() {
             clearInterval(relogio);
             relogio = setInterval(() => mostrar(atual + 1), 4000);
@@ -300,8 +267,7 @@ if (document.getElementById('vitrine')) {
             mostrar(atual + 1);
             iniciar();
         };
-
-        // pausa enquanto o mouse está em cima
+        
         secao.onmouseenter = () => clearInterval(relogio);
         secao.onmouseleave = iniciar;
 
@@ -310,7 +276,6 @@ if (document.getElementById('vitrine')) {
         iniciar();
     });
 
-    // ANIMAÇÃO: os destaques e a galeria surgem quando aparecem na tela
     const observador = new IntersectionObserver(
         (entradas) => {
             entradas.forEach((entrada) => {
@@ -332,16 +297,11 @@ if (document.getElementById('vitrine')) {
     document.querySelectorAll('.cards li, #vitrine').forEach((el) => observador.observe(el));
 }
 
-// ============================================================
-// 4. PÁGINA DE PRODUTOS
-// ============================================================
-
 if (document.getElementById('gradeProdutos')) {
     function fmt(v) {
         return 'R$ ' + Number(v).toFixed(2).replace('.', ',');
     }
 
-    // PROTEGER ASPAS E OUTROS SÍMBOLOS NO HTML
     function escapar(texto) {
         return String(texto)
             .replace(/&/g, '&amp;')
@@ -351,7 +311,6 @@ if (document.getElementById('gradeProdutos')) {
             .replace(/'/g, '&#39;');
     }
 
-    // CARRINHO: uma quantidade guardada para cada produto, ex: carrinho_gta6
     function quantidadeNoCarrinho(id) {
         return Number(localStorage.getItem('carrinho_' + id));
     }
@@ -374,7 +333,6 @@ if (document.getElementById('gradeProdutos')) {
         return itens;
     }
 
-    // NÃO DEIXAR O CARRINHO MAIOR QUE O ESTOQUE
     function sincronizarCarrinho() {
         lerProdutos().forEach((produto) => {
             if (quantidadeNoCarrinho(produto.id) > produto.estoque) {
@@ -382,8 +340,7 @@ if (document.getElementById('gradeProdutos')) {
             }
         });
     }
-
-    // MOSTRAR PRODUTOS NO CATÁLOGO
+    
     function carregarProdutos() {
         const grade = document.getElementById('gradeProdutos');
         const produtos = lerProdutos();
@@ -443,7 +400,6 @@ if (document.getElementById('gradeProdutos')) {
         aplicarFiltro();
     }
 
-    // VERIFICAR ESTOQUE
     function atualizarDisponibilidade() {
         const produtos = lerProdutos();
 
@@ -480,7 +436,6 @@ if (document.getElementById('gradeProdutos')) {
         });
     }
 
-    // ATUALIZAR CARRINHO
     function atualizar() {
         const lista = document.getElementById('drawerLista');
 
@@ -540,7 +495,6 @@ if (document.getElementById('gradeProdutos')) {
         atualizarDisponibilidade();
     }
 
-    // ABRIR E FECHAR CARRINHO
     function abrir() {
         document.getElementById('drawerCarrinho').classList.add('aberto');
         document.getElementById('overlay').classList.add('mostrar');
@@ -551,7 +505,6 @@ if (document.getElementById('gradeProdutos')) {
         document.getElementById('overlay').classList.remove('mostrar');
     }
 
-    // ADICIONAR AO CARRINHO
     function adicionarAoCarrinho(id) {
         const produto = lerProdutos().find((p) => p.id === id);
 
@@ -604,7 +557,6 @@ if (document.getElementById('gradeProdutos')) {
         if (e.key === 'Escape') fechar();
     });
 
-    // FILTROS
     let filtroAtual = new URLSearchParams(location.search).get('filtro') || 'todos';
 
     function aplicarFiltro() {
@@ -638,7 +590,6 @@ if (document.getElementById('gradeProdutos')) {
         };
     });
 
-    // BUSCA (filtra enquanto a pessoa digita, junto com a categoria escolhida)
     document.getElementById('busca').addEventListener('input', aplicarFiltro);
 
     document.getElementById('formBusca').onsubmit = (e) => {
@@ -647,7 +598,6 @@ if (document.getElementById('gradeProdutos')) {
         aplicarFiltro();
     };
 
-    // FINALIZAR PEDIDO
     document.getElementById('formPedido').onsubmit = (e) => {
         e.preventDefault();
 
@@ -675,7 +625,6 @@ if (document.getElementById('gradeProdutos')) {
     <p>Seu pedido de ${quantidade} item(s) - ${total} - foi recebido!</p>
   `;
 
-        // BAIXAR O ESTOQUE
         const produtos = lerProdutos();
 
         produtos.forEach((produto) => {
@@ -694,7 +643,6 @@ if (document.getElementById('gradeProdutos')) {
         });
     };
 
-    // ATUALIZAR SE OUTRA ABA ALTERAR
     window.addEventListener('storage', (e) => {
         if (e.key === 'atualizacao') {
             carregarProdutos();
@@ -707,7 +655,6 @@ if (document.getElementById('gradeProdutos')) {
         }
     });
 
-    // INICIAR (a busca vinda da página inicial já entra no campo)
     document.getElementById('busca').value =
         new URLSearchParams(location.search).get('busca') || '';
 
@@ -715,10 +662,6 @@ if (document.getElementById('gradeProdutos')) {
     sincronizarCarrinho();
     atualizar();
 }
-
-// ============================================================
-// 5. ADMINISTRAÇÃO
-// ============================================================
 
 if (document.getElementById('formLogin')) {
     let produtos = lerProdutos();
@@ -729,7 +672,7 @@ if (document.getElementById('formLogin')) {
 
             return true;
         } catch (erro) {
-            // o navegador tem um limite de espaço para os dados salvos
+
             produtos = lerProdutos();
 
             avisar(
@@ -782,12 +725,10 @@ if (document.getElementById('formLogin')) {
         limparFormulario();
     });
 
-    // ATUALIZAR SE A LOJA ALTERAR O ESTOQUE EM OUTRA ABA
     window.addEventListener('storage', function (event) {
         if (event.key === 'atualizacao') {
             produtos = lerProdutos();
 
-            // se o produto em edição foi excluído em outra aba, cancela a edição
             if (idEditando && !produtos.some((p) => p.id === idEditando)) {
                 limparFormulario();
             }
@@ -920,7 +861,6 @@ if (document.getElementById('formLogin')) {
         });
     }
 
-    // ===== IMAGEM DO PRODUTO =====
     const campoArquivo = document.getElementById('arquivo-imagem');
 
     const campoImagem = document.getElementById('imagem');
@@ -963,7 +903,6 @@ if (document.getElementById('formLogin')) {
         erroImagem.hidden = false;
     });
 
-    // Diminui a imagem para caber no armazenamento do navegador
     function reduzirImagem(arquivo) {
         return new Promise(function (resolve, reject) {
             const endereco = URL.createObjectURL(arquivo);
@@ -1073,7 +1012,6 @@ if (document.getElementById('formLogin')) {
 
         document.getElementById('selo').value = produto.selo || '';
 
-        // imagem enviada do computador é um texto enorme, então não vai para o campo
         campoImagem.value = produto.imagem.startsWith('data:') ? '' : produto.imagem;
 
         document.querySelectorAll('input[name="plataforma"]').forEach(function (opcao) {
@@ -1090,7 +1028,7 @@ if (document.getElementById('formLogin')) {
 
         const secao = document.getElementById('cadastro');
 
-        secao.style.scrollMarginTop = '90px'; // não esconde o título atrás do topo
+        secao.style.scrollMarginTop = '90px';
 
         secao.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -1119,7 +1057,6 @@ if (document.getElementById('formLogin')) {
 
     botaoCancelar.addEventListener('click', limparFormulario);
 
-    // ===== CADASTRAR OU SALVAR ALTERAÇÕES =====
     formProduto.addEventListener('submit', function (event) {
         event.preventDefault();
 
